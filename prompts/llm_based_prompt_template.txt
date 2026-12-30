@@ -1,0 +1,28 @@
+Patient Data (Strictly prior timepoints t-2 and t-1; note that t-1 is the most recent prior visit and t-2 is the visit before t-1):
+1. True_RANO_t1_Severity: {True_RANO_t1_Severity}
+2. n_prior_pd: {n_prior_pd}
+3. DBT_CE_SurfaceVolumeRatio: {DBT_CE_SurfaceVolumeRatio}
+4. True_RANO_t2_Severity: {True_RANO_t2_Severity}
+5. week_t_minus_1: {week_t_minus_1}
+6. HDG_CE_Vol_vs_Nadir_log: {HDG_CE_Vol_vs_Nadir_log}
+7. DBT_CE_glszm_ZoneEntropy: {DBT_CE_glszm_ZoneEntropy}
+8. DBT_NEC_Sphericity: {DBT_NEC_Sphericity}
+9. prev_t2progr: {prev_t2progr}
+10. prev_new_lesion: {prev_new_lesion}
+11. DBT_CE_to_Total_Ratio: {DBT_CE_to_Total_Ratio}
+12. is_pseudoprog_window_t1: {is_pseudoprog_window_t1}
+13. HDG_CE_MeshVolume_log: {HDG_CE_MeshVolume_log}
+14. prev_lesion_cm2: {prev_lesion_cm2}
+
+These are the patient data. Based on these data, make your decision for the next timepoint (t) as "PD" or "Non-PD".
+
+IMPORTANT FORMATTING RULES:
+- Output ONLY a single valid JSON object.
+- Do NOT repeat the task instructions or think out loud inside the JSON fields.
+- In "reasoning", write ONLY your final 2-3 concise sentences summarizing the key data points behind your decision.
+
+{
+  "prediction": "PD" or "Non-PD",
+  "probability_pd": <float between 0.0 and 1.0>,
+  "reasoning": "<2-3 concise sentences explaining the decision>"
+}

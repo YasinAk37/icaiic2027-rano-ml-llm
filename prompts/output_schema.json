@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RANO Progression Prediction Response",
+  "description": "Structured JSON output schema required from all locally deployed LLMs under both LLM-based and ML-assisted prediction settings.",
+  "type": "object",
+  "properties": {
+    "prediction": {
+      "type": "string",
+      "enum": ["PD", "Non-PD"],
+      "description": "Binary RANO progression prediction for the next recorded follow-up visit (t)."
+    },
+    "probability_pd": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Predicted probability of progressive disease (PD) at visit t."
+    },
+    "reasoning": {
+      "type": "string",
+      "description": "Concise 2-3 sentence summary of the key historical (and, where applicable, ML) inputs supporting the decision."
+    }
+  },
+  "required": ["prediction", "probability_pd", "reasoning"],
+  "additionalProperties": false
+}
